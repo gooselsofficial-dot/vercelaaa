@@ -1,0 +1,364 @@
+:root {
+    --bg: #050505;
+    --box-bg: #111111;
+    --border: #222222;
+    --text: #ffffff;
+    --text-muted: #777777;
+    /* Точный градиент под расцветку логотипа (желтый -> красный -> фиолетовый -> синий -> циановый -> зеленый) */
+    --accent: linear-gradient(90deg, #ffcc00, #ff3366, #9900ff, #0066ff, #00ffcc);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg);
+    /* Добавляем техническую сетку-минимализм на фон */
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Эффект шума (убавлен) */
+.noise {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.02; /* Сделали в 2 раза прозрачнее */
+    background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+}
+
+/* Прозрачный фоновый текст (почти невидимый) */
+.background-text {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(8rem, 15vw, 15rem);
+    font-weight: 900;
+    line-height: 0.85;
+    color: rgba(255, 255, 255, 0.005); /* Практически призрачный */
+    text-align: center;
+    white-space: nowrap;
+    z-index: -1;
+    user-select: none;
+    pointer-events: none;
+    text-transform: uppercase;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 48px;
+}
+
+/* Header */
+header {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(5, 5, 5, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 100;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    transition: transform 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logo img {
+    height: 36px;
+    width: auto;
+}
+
+.nav-btn {
+    background: transparent;
+    color: var(--text);
+    padding: 10px 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.nav-btn:hover {
+    background: var(--box-bg);
+    border-color: #666;
+    transform: scale(0.96);
+}
+
+/* Hero Section */
+.hero {
+    padding: clamp(80px, 12vh, 140px) 0 clamp(60px, 8vh, 80px);
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.hero h1 {
+    font-size: clamp(4rem, 9vw, 8.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    margin-bottom: 32px;
+    text-transform: uppercase;
+    text-wrap: balance;
+    transition: color 0.3s, -webkit-text-stroke 0.3s;
+}
+
+/* Стильный ховер на главный заголовок (эффект контура) */
+.glitch-hover:hover {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text);
+}
+
+.hero p {
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto 48px auto;
+    text-wrap: pretty;
+    line-height: 1.5;
+}
+
+/* Брутальная кнопка с жесткой тенью при наведении */
+.cta-btn {
+    display: inline-block;
+    background: var(--text);
+    color: var(--bg);
+    padding: clamp(16px, 3vw, 24px) clamp(32px, 5vw, 48px);
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    font-weight: 900;
+    text-decoration: none;
+    border-radius: 16px;
+    border: 1px solid var(--text);
+    text-transform: uppercase;
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s cubic-bezier(0.2, 0, 0, 1), background 0.3s, color 0.3s;
+}
+
+.cta-btn:hover {
+    background: var(--bg);
+    color: var(--text);
+    transform: translate(-4px, -4px);
+    box-shadow: 6px 6px 0 var(--text); /* Дерзкая сплошная тень */
+}
+
+.cta-btn:active {
+    transform: translate(0px, 0px);
+    box-shadow: 0px 0px 0 var(--text);
+}
+
+/* БЕГУЩАЯ СТРОКА (ТИКЕР) - Максимум необычности */
+.marquee-container {
+    width: 100vw;
+    overflow: hidden;
+    background: var(--accent); /* Фон из градиента */
+    color: var(--bg);
+    padding: 16px 0;
+    margin: 20px 0 80px;
+    transform: rotate(-1.5deg) scale(1.05); /* Наклон для дерзости */
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 20s linear infinite;
+    font-weight: 900;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.marquee span {
+    padding-right: 20px;
+}
+
+@keyframes marquee-scroll {
+    to { transform: translateX(-33.33%); } /* Движение влево */
+}
+
+
+/* Bento Section */
+.bento-section {
+    padding: 0 0 120px;
+    position: relative;
+    z-index: 10;
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(300px, auto);
+    gap: 24px;
+}
+
+.bento-card {
+    background: rgba(17, 17, 17, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 32px;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s cubic-bezier(0.2, 0, 0, 1), border-color 0.3s;
+    animation: bento-enter 0.6s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Дерзкий hover-эффект для карточек */
+.bento-card:hover {
+    border-color: #555;
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 rgba(255, 255, 255, 0.05);
+}
+
+.card-icon {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #333; /* Призрачные цифры на фоне */
+}
+
+.card-wide {
+    grid-column: span 2;
+}
+
+.bento-card h3 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 900;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+}
+
+.bento-card p {
+    font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+    color: var(--text-muted);
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+.price-card {
+    background: radial-gradient(circle at bottom right, #1a1a1a, var(--box-bg));
+    align-items: center;
+    text-align: center;
+}
+
+.price-card .price {
+    font-size: clamp(4.5rem, 6vw, 6rem);
+    font-weight: 900;
+    background: var(--accent);
+    -webkit-background-clip: text;
+    color: transparent;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    transition: filter 0.3s;
+}
+
+.price-card:hover .price {
+    filter: drop-shadow(0 0 20px rgba(255, 0, 85, 0.4));
+}
+
+.price-card .duration {
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    color: var(--text-muted);
+    font-weight: 900;
+    margin-top: 12px;
+    text-transform: uppercase;
+}
+
+/* Footer */
+footer {
+    padding: 48px 0;
+    text-align: center;
+    color: #333;
+    border-top: 1px solid var(--border);
+    font-weight: 900;
+    letter-spacing: 0.05em;
+}
+
+/* Animations */
+@keyframes bento-enter {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.bento-card:nth-child(1) { animation-delay: 0.1s; }
+.bento-card:nth-child(2) { animation-delay: 0.2s; }
+.bento-card:nth-child(3) { animation-delay: 0.3s; }
+.bento-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Адаптация */
+@media (max-width: 1024px) {
+    .container { padding: 0 32px; }
+    .bento-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 20px;
+    }
+    .card-wide { grid-column: span 2; }
+    .bento-card {
+        padding: 40px;
+        border-radius: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container { padding: 0 20px; }
+    header { padding: 16px 0; }
+    .logo { font-size: 1.25rem; }
+    .logo img { height: 28px; }
+    .nav-btn { display: none; }
+    
+    .bento-grid { 
+        grid-template-columns: 1fr; 
+        gap: 16px;
+    }
+    .card-wide { grid-column: span 1; }
+    
+    .bento-card {
+        padding: 32px 24px;
+        border-radius: 24px;
+        min-height: auto;
+    }
+    
+    .card-icon { top: 24px; right: 24px; }
+}
